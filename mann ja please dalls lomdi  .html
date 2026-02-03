@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Be My Valentine?</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Floating Background Hearts */
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+    .heart {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 20px;
+      pointer-events: none;
+      animation: float 5s linear infinite;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      width: 320px;
+      min-height: 400px;
+      z-index: 10;
+    }
+
+    .valentine-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      border: 3px solid #ff4d6d;
+    }
+
+    h1 { font-size: 22px; color: #333; }
+
+    #message {
+      margin: 10px 0;
+      font-size: 16px;
+      min-height: 40px;
+      color: #d63384;
+    }
+
+    /* Fixed Button Container to prevent overlapping */
+    .btn-container {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-top: 20px;
+      position: relative;
+      height: 100px;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #adb5bd;
+      color: black;
+      position: relative; /* Starts in its own spot */
+      z-index: 5; /* Lower than Yes initially to avoid accidental clicks */
+    }
+
+    /* Big YAY Animation */
+    #final {
+      display: none;
+      text-align: center;
+    }
+
+    .yay-text {
+      font-size: 80px;
+      color: #ff2d55;
+      margin: 0;
+      animation: bounce 0.5s ease infinite alternate;
+    }
+
+    .sub-text {
+      font-size: 22px;
+      color: #ff4d6d;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-20px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <div id="content-wrap">
+        <img id="displayImg" class="valentine-img" src="https://i.postimg.cc/T1PrPH0z/IMG-20260117-125735.jpg" alt="Our Photo">
+        <h1 id="mainTitle">Will you be my Valentine?</h1>
+        <div id="message"></div>
+
+        <div class="btn-container">
+            <button id="yesBtn">YES 💖</button>
+            <button id="noBtn">NO 😤</button>
+        </div>
+    </div>
+
+    <div id="final">
+        <p class="yay-text">YAY! 🎉</p>
+        <p class="sub-text">Daddy Will Take Good Care Of You 💞✨</p>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+    const finalText = document.getElementById("final");
+    const contentWrap = document.getElementById("content-wrap");
+
+    const texts = [
+      "Really? 🤨", "Think twice 😏", "i said think twice dalluuuu",
+      "soch na 3 patak", "pwlissss", "maanja lomdii",
+      "neahhhh", "Not happening 😂", "Are you sure? 🥺",
+      "j vanxes khwauxu ni", "Come on now 😌", "You can’t escape 😈",
+      "Last chance 😜", "Stop lying 😭", "Haha You Got No Option dallo khursani"
+    ];
+
+    let count = 0;
+
+    // Background Hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 300);
+
+    function moveButton() {
+      // Switch to fixed position so it moves across the WHOLE screen
+      noBtn.style.position = "fixed";
+      
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      
+      message.textContent = texts[count % texts.length];
+      count++;
+    }
+
+    // Move on hover or touch
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("touchstart", moveButton);
+
+    yesBtn.addEventListener("click", () => {
+      confetti({
+          particleCount: 150,
+          spread: 70,
+          origin: { y: 0.6 }
+      });
+
+      contentWrap.style.display = "none";
+      noBtn.style.display = "none";
+      finalText.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
